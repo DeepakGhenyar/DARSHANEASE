@@ -1,9 +1,7 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: process.env.NODE_ENV === 'production'
-    ? 'https://darshan-ease-phi.vercel.app/api'
-    : '/api',
+  baseURL: '/api'
 });
 
 // Attach token to every request

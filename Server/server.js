@@ -26,10 +26,23 @@ app.use("/api/donations", require("./routes/donationRoutes"));
 app.use("/api/admin",     require("./routes/adminRoutes"));
 app.use("/api/organizer", require("./routes/organizerRoutes"));
 
-// ─── Health Check ─────────────────────────────────────────────
-app.get("/", (req, res) => {
-  res.json({ message: "DarshanEase API is running 🙏" });
-});
+const path = require("path");
+
+// ─── Frontend Integration or Health Check ─────────────────────
+if (process.env.NODE_ENV === "production") {
+  // Serve static files from the React frontend app
+  app.use(express.static(path.join(__dirname, "../Client/dist")));
+
+  // Anything that doesn't match the API routes will be sent to React router
+  app.get("*", (req, res) => {
+    res.sendFile(path.resolve(__dirname, "../Client", "dist", "index.html"));
+  });
+} else {
+  // ─── Health Check for local development ───────────────────────
+  app.get("/", (req, res) => {
+    res.json({ message: "DarshanEase API is running 🙏" });
+  });
+}
 
 // ─── Global Error Handler ─────────────────────────────────────
 app.use((err, req, res, next) => {
